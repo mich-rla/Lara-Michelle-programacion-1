@@ -58,15 +58,88 @@ def mover_jugador(fila, columna, movimiento): #solo para mover al jugador con la
 
     return fila, columna
 
+def jugar_nivel(laberinto, puntos, vidas, puntos_minimos):
+    """Controla los movimientos y las reglas de cada nivel."""
+
+    # Aqui llamamos a las funciones pa todos los mundos
+
+    fila_jugador = 1
+    columna_jugador = 1
+
+    mostrar_mapa(laberinto)
+
+    while True: # repetimos el movimiento varias veces
+
+        movimiento = input("\n¿Para donde le damos?: ")
+        movimiento = movimiento.lower().strip()
+
+        if movimiento not in ["w", "a", "s", "d"]:
+            print("Usa las teclas correctas -_-")
+            continue
+
+        nueva_fila, nueva_columna = mover_jugador(
+            fila_jugador, columna_jugador, movimiento
+        )
+
+        if laberinto[nueva_fila][nueva_columna] == "#":
+            print("Ups, chocaste con la pared!")
+
+        else:
+            objeto = laberinto[nueva_fila][nueva_columna]
+
+            if objeto == "E": # estrellita
+                puntos = puntos + 20
+                print("Estrellita! +20 pts")
+
+            elif objeto == "M": # moneda
+                puntos = puntos + 10
+                print("Moneda! +10 pts")
+
+            elif objeto == "D": # trampita
+                puntos = puntos - 15
+                vidas = vidas - 1
+                print("Trampita jiji -15 pts y -1 vida :(")
+
+                if vidas == 0:
+                    print("\n¡GAME OVER!")
+                    print("Te quedaste sin vidas :(")
+                    return puntos, vidas, False
+
+            elif objeto == "S": # portal de salida
+
+                if puntos >= puntos_minimos:
+                    print("\n¡Esoooo, pasaste el nivel!")
+                    print("Tus puntos:", puntos)
+                    return puntos, vidas, True
+
+                else:
+                    print("Necesitas", puntos_minimos, "puntos para pasar")
+                    continue
+
+            # Quitamos la posicion anterior
+            laberinto[fila_jugador][columna_jugador] = "."
+
+            fila_jugador = nueva_fila
+            columna_jugador = nueva_columna
+
+            # Colocamos la nueva posicion
+            laberinto[fila_jugador][columna_jugador] = "P"
+
+        mostrar_mapa(laberinto)
+        print("Puntos:", puntos)
+        print("Vidas:", vidas)
+
+
 def main():
-    #Mich del futuro: aquí incia el juego 
+    # Mich del futuro: aqui inicia el juego
 
     comenzar = mostrar_inicio()
 
     if comenzar == True:
         print("\n¡Vamos pues!")
 
-        laberinto = [   #esta es la primera matriz, nivel 1
+        # Primer laberinto
+        laberinto = [
             ["#", "#", "#", "#", "#", "#", "#"],
             ["#", "P", ".", "E", ".", "#", "#"],
             ["#", "#", "#", ".", "#", ".", "#"],
@@ -76,82 +149,73 @@ def main():
             ["#", "#", "#", "#", "#", "#", "#"]
         ]
 
-        fila_jugador = 1
-        columna_jugador = 1
-        puntos = 0 # inicia el juego sin puntos
-        vidas = 3 # inicia el juego con tres vidas
+        puntos = 0
+        vidas = 3
 
         print("\nNIVEL 1")
-        mostrar_mapa(laberinto)
 
-        while True: #repetimos el movimiento varias veces (mientras esto pase)
+        puntos, vidas, ganado = jugar_nivel(
+            laberinto, puntos, vidas, 15
+        )
 
-            movimiento = input("\n¿Para donde le damos?: ") #pedimos una instruccion
-            movimiento = movimiento.lower().strip() # convierte a minusculas
+        # Si gana, pasa al segundo nivel
+        if ganado == True:
+            print("\nNIVEL 2")
+            print("Bienvenidx a la cueva perdida!")
 
-            if movimiento not in ["w", "a", "s", "d"]:
-                print("Usa las teclas correctas -_-")
-                continue #por si presionan otra tecla
+            laberinto2 = [
+                ["#", "#", "#", "#", "#", "#", "#", "#", "#"],
+                ["#", "P", ".", "M", "#", "E", ".", "D", "#"],
+                ["#", "#", "#", ".", "#", ".", "#", ".", "#"],
+                ["#", "E", ".", ".", ".", ".", "#", ".", "#"],
+                ["#", ".", "#", "#", "D", "#", "#", ".", "#"],
+                ["#", ".", "M", ".", ".", ".", ".", ".", "#"],
+                ["#", "#", "#", ".", "#", "#", "#", ".", "#"],
+                ["#", "D", ".", ".", "E", ".", ".", "S", "#"],
+                ["#", "#", "#", "#", "#", "#", "#", "#", "#"]
+            ]
 
-            nueva_fila, nueva_columna = mover_jugador(
-                fila_jugador, columna_jugador, movimiento
+            puntos, vidas, ganado = jugar_nivel(
+                laberinto2, puntos, vidas, 35
             )
 
-            if laberinto[nueva_fila][nueva_columna] == "#": #es un tope, para que no
-                print("Ups, chocaste con la pared!")        #atraviese la pared
+        # Si gana otra vez, pasa al tercer nivel
+        if ganado == True:
+            print("\nNIVEL 3")
+            print("Bienvenidx al portal del caos!")
+            print("Es tu ultima oportunidad para escapar!")
 
-            else:
-                objeto = laberinto[nueva_fila][nueva_columna]
+            laberinto3 = [
+                ["#", "#", "#", "#", "#", "#", "#", "#", "#", "#", "#"],
+                ["#", "P", ".", "E", "#", "M", ".", "D", ".", "E", "#"],
+                ["#", "#", "#", ".", "#", ".", "#", "#", "#", ".", "#"],
+                ["#", "M", ".", ".", ".", ".", ".", ".", "#", ".", "#"],
+                ["#", ".", "#", "#", "D", "#", "#", ".", "#", ".", "#"],
+                ["#", ".", "E", "#", ".", "M", "#", ".", ".", ".", "#"],
+                ["#", "#", ".", "#", ".", "#", "#", "D", "#", ".", "#"],
+                ["#", "D", ".", ".", ".", ".", ".", ".", "#", ".", "#"],
+                ["#", ".", "#", "#", "#", ".", "#", "#", "#", ".", "#"],
+                ["#", "E", ".", "M", ".", ".", ".", "D", ".", "S", "#"],
+                ["#", "#", "#", "#", "#", "#", "#", "#", "#", "#", "#"]
+            ]
 
-                if objeto == "E":  #si caes aqui, tocas la estrella y sumas
-                    puntos = puntos + 20
-                    print("Estrellita! +20 pts")
+            puntos, vidas, ganado = jugar_nivel(
+                laberinto3, puntos, vidas, 60
+            )
 
-                elif objeto == "M": #si caes aquí, tocas la moneda y sumas
-                    puntos = puntos + 10
-                    print("Moneda! + 10 pts")
-
-                elif objeto == "D":
-                    puntos = puntos - 15
-                    vidas = vidas - 1
-                    print("Trampita jiji -15 pts y -1 vida :(")
-
-                    if vidas == 0:
-                        print("\n¡GAME OVER!")
-                        print("Te quedaste sin vidas :(")
-                        break
-
-                elif objeto == "S": #si llega a la salida, checa si tiene pts y pasa
-                    if puntos >= 15: #es una condicion que tenga 15 pts o más
-                        print("\n¡Esoooo, pasaste el primer nivel!")
-                        print("Tus puntos:", puntos)
-                        break
-
-                    else:
-                        print("Necesitas 15 puntos para pasar, vuelve cuando los tengas")
-                        continue   
-
-                laberinto[fila_jugador][columna_jugador] = "." #avanza, quita la posición 
-
-                fila_jugador = nueva_fila
-                columna_jugador = nueva_columna
-
-                laberinto[fila_jugador][columna_jugador] = "P" #nueva posición, hacia que casilla avanzaste
-
-            mostrar_mapa(laberinto)
-            print("Puntos:", puntos)
-            print("Vidas", vidas)
-                
-
-                
-                
-
-                
-
-            
+        # Si pasa los tres niveles, gana el juego
+        if ganado == True:
+            print("\n===================================")
+            print("       ¡FELICIDADES, GANASTE!")
+            print("===================================")
+            print("Superaste los tres portales!")
+            print("Puntos finales:", puntos)
+            print("Vidas restantes:", vidas)
+            print("Gracias por jugar, vuelva pronto :)")
 
     else:
         print("\nHasta pronto :) ")
 
 
-main()
+main()    
+
