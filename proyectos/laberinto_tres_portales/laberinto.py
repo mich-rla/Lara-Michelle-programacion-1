@@ -1,7 +1,7 @@
 
 # El laberinto de los tres portales
 # Alexa Michelle Rodriguez Lara  219428753
-# Programacion | 1 CUGDL |
+# Programacion 1 |  CUGDL |
 
 def mostrar_inicio():
     # Aquí solo es el intro, puro print y dar instrucciones claras
@@ -21,7 +21,7 @@ def mostrar_inicio():
     print("A = Izquierda")
     print("D = Derecha")
 
-    print("\n¿Estas lista para comenzar?")
+    print("\n¿Estas listx para comenzar?")
 
     while True:   #Mientras pase esto
         respuesta = input("Escribe S para comenzar o N para salir: ")
@@ -79,6 +79,7 @@ def main():
         fila_jugador = 1
         columna_jugador = 1
         puntos = 0 # inicia el juego sin puntos
+        vidas = 3 # inicia el juego con tres vidas
 
         print("\nNIVEL 1")
         mostrar_mapa(laberinto)
@@ -102,27 +103,44 @@ def main():
             else:
                 objeto = laberinto[nueva_fila][nueva_columna]
 
-                if objeto == "E":
+                if objeto == "E":  #si caes aqui, tocas la estrella y sumas
                     puntos = puntos + 20
-                    print("Encontraste una estrella!")
+                    print("Estrellita! +20 pts")
 
-                elif objeto == "M":
+                elif objeto == "M": #si caes aquí, tocas la moneda y sumas
                     puntos = puntos + 10
-                    print("Encontraste una moneda!")
+                    print("Moneda! + 10 pts")
 
                 elif objeto == "D":
                     puntos = puntos - 15
-                    print("Caíste en una trampa :(")
+                    vidas = vidas - 1
+                    print("Trampita jiji -15 pts y -1 vida :(")
 
-                laberinto[fila_jugador][columna_jugador] = "."
+                    if vidas == 0:
+                        print("\n¡GAME OVER!")
+                        print("Te quedaste sin vidas :(")
+                        break
+
+                elif objeto == "S": #si llega a la salida, checa si tiene pts y pasa
+                    if puntos >= 15: #es una condicion que tenga 15 pts o más
+                        print("\n¡Esoooo, pasaste el primer nivel!")
+                        print("Tus puntos:", puntos)
+                        break
+
+                    else:
+                        print("Necesitas 15 puntos para pasar, vuelve cuando los tengas")
+                        continue   
+
+                laberinto[fila_jugador][columna_jugador] = "." #avanza, quita la posición 
 
                 fila_jugador = nueva_fila
                 columna_jugador = nueva_columna
 
-                laberinto[fila_jugador][columna_jugador] = "P"
+                laberinto[fila_jugador][columna_jugador] = "P" #nueva posición, hacia que casilla avanzaste
 
             mostrar_mapa(laberinto)
             print("Puntos:", puntos)
+            print("Vidas", vidas)
                 
 
                 
