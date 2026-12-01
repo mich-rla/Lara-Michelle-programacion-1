@@ -18,12 +18,20 @@ def mostrar_inicio():
     print("Encuentra objetos y evita las trampas!")
     print("Consigue puntos para llegar al final, suerte.")
 
-    print("\nCONTROLES:")
-    print("W = Arriba")
-    print("S = Abajo")
-    print("A = Izquierda")
-    print("D = Derecha")
+    print("\CONTROLES:")
+
+    #Esta lista guarda los controles 
     
+    controles = [
+        "W = Arriba",
+        "S = Abajo",
+        "A = Izquierda",
+        "D = Derecha"
+    ]
+
+    for control in controles:
+        print(control)
+        
     #Esto explica los simbolos del mapa
 
     print("\nSIMBOLOS DEL LABERINTO (pa´que no te pierdas):")
