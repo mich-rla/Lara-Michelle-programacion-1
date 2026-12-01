@@ -20,13 +20,26 @@ def mostrar_inicio():
     print("S = Abajo")
     print("A = Izquierda")
     print("D = Derecha")
+    
+    #Esto explica los simbolos del mapa
 
+    print("\nSIMBOLOS DEL LABERINTO (pa´que no te pierdas):")
+    print("P = Tu personaje")
+    print("# = Pared")
+    print(". = Camino libre")
+    print("E = Estrella (+20 pts)")
+    print("M = Moneda (+10 pts)")
+    print("D = Trampa (-15 pts y -1 vida)")
+    print("S = Portal de salida")
     print("\n¿Estas listx para comenzar?")
 
     while True:   #Mientras pase esto
+        #lower convierte a minusculas
+        #strip quita los espacios innecesarios
         respuesta = input("Escribe S para comenzar o N para salir: ")
-        respuesta = respuesta.lower().strip() #lower convierte a minusculas
-                                            #strip quita los espacios innecesarios
+        respuesta = respuesta.lower().strip()
+                                            
+                                    
         if respuesta == "s":
             return True
         elif respuesta == "n":
@@ -65,6 +78,11 @@ def jugar_nivel(laberinto, puntos, vidas, puntos_minimos):
 
     fila_jugador = 1
     columna_jugador = 1
+
+    # Aqui mostramos los requisitos del nivel
+    print("\nNecesitas", puntos_minimos, "puntos para escapar!")
+    print("Puntos actuales:", puntos)
+    print("Vidas disponibles:", vidas)
 
     mostrar_mapa(laberinto)
 
@@ -217,5 +235,19 @@ def main():
         print("\nHasta pronto :) ")
 
 
-main()    
+# Este ciclo permite volver a jugar
 
+while True:  # Esto repite el juego
+    main()  # Reinicia puntos, vidas y laberintos
+
+    # Guarda la respuesta del jugador
+    repetir = input("\n¿Quieres volver a jugar? S/N: ")
+    repetir = repetir.lower().strip()
+
+    while repetir not in ["s", "n"]:
+        repetir = input("Te dije S o N -_-: ")
+        repetir = repetir.lower().strip()
+
+    if repetir == "n":
+        print("Gracias por jugar, baiiii :)")
+        break  # Termina el ciclo y cierra el juego
