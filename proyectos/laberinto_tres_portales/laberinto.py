@@ -34,8 +34,8 @@ def mostrar_inicio():
     print("\n¿Estas listx para comenzar?")
 
     while True:   #Mientras pase esto
-        #lower convierte a minusculas
-        #strip quita los espacios innecesarios
+        #
+        #
         respuesta = input("Escribe S para comenzar o N para salir: ")
         respuesta = respuesta.lower().strip()
                                             
@@ -235,13 +235,12 @@ def main():
         print("\nHasta pronto :) ")
 
 
-# Este ciclo permite volver a jugar
+# Esto sirve para volver a jugar
 
-while True:  # Esto repite el juego
-    main()  # Reinicia puntos, vidas y laberintos
+while True: #esto repiete el juego
+    main()  #esto ejecuta todo, reinicia vidas y laberintos
 
-    # Guarda la respuesta del jugador
-    repetir = input("\n¿Quieres volver a jugar? S/N: ")
+    repetir = input("\n¿Quieres volver a jugar? S/N: ") #guarda la respuesta del jugador
     repetir = repetir.lower().strip()
 
     while repetir not in ["s", "n"]:
@@ -250,4 +249,5 @@ while True:  # Esto repite el juego
 
     if repetir == "n":
         print("Gracias por jugar, baiiii :)")
-        break  # Termina el ciclo y cierra el juego
+        break   #termina el ciclo y cierra el juego
+
