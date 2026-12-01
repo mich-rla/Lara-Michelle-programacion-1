@@ -18,7 +18,7 @@ def mostrar_inicio():
     print("Encuentra objetos y evita las trampas!")
     print("Consigue puntos para llegar al final, suerte.")
 
-    print("\CONTROLES:")
+    print("\nCONTROLES:")
 
     #Esta lista guarda los controles 
     
@@ -31,7 +31,7 @@ def mostrar_inicio():
 
     for control in controles:
         print(control)
-        
+
     #Esto explica los simbolos del mapa
 
     print("\nSIMBOLOS DEL LABERINTO (pa´que no te pierdas):")
@@ -67,8 +67,9 @@ def mostrar_mapa(laberinto): # esta funcion muestra el laberinto
 
         print()
 
-def mover_jugador(fila, columna, movimiento): #solo para mover al jugador con las teclas wsad
-"""Calcula y devuelve la nueva posición del jugador"""
+def mover_jugador(fila, columna, movimiento):
+    """Calcula y devuelve la nueva posicion del jugador."""
+
     if movimiento == "w":
         fila = fila - 1 #arriba
 
@@ -83,8 +84,17 @@ def mover_jugador(fila, columna, movimiento): #solo para mover al jugador con la
 
     return fila, columna
 
+def validar_movimiento(movimiento):
+    """Comprueba si el movimiento es valido."""
+    # Aqui validamos las teclas
+
+    if movimiento in ["w", "a", "s", "d"]:
+        return True
+    else:
+        return False
+
 def jugar_nivel(laberinto, puntos, vidas, puntos_minimos):
-"""Controla los movimientos y las reglas de cada nivel."""
+    """Controla los movimientos y las reglas de cada nivel."""
 
     # Aqui llamamos a las funciones pa todos los mundos
 
@@ -103,7 +113,7 @@ def jugar_nivel(laberinto, puntos, vidas, puntos_minimos):
         movimiento = input("\n¿Para donde le damos?: ")
         movimiento = movimiento.lower().strip()
 
-        if movimiento not in ["w", "a", "s", "d"]:
+        if not validar_movimiento(movimiento):
             print("Usa las teclas correctas -_-")
             continue
 
@@ -137,7 +147,7 @@ def jugar_nivel(laberinto, puntos, vidas, puntos_minimos):
 
             elif objeto == "S": # portal de salida
 
-                if puntos >= puntos_minimos:
+                if puntos >= puntos_minimos and vidas > 0:
                     print("\n¡Esoooo, pasaste el nivel!")
                     print("Tus puntos:", puntos)
                     return puntos, vidas, True
@@ -161,7 +171,7 @@ def jugar_nivel(laberinto, puntos, vidas, puntos_minimos):
 
 
 def main():
-"""Organiza los 3 niveles y el desarrollo del juego."""
+    """Organiza los 3 niveles y el desarrollo del juego."""
     # Mich del futuro: aqui inicia el juego
 
     comenzar = mostrar_inicio()
@@ -258,7 +268,8 @@ while True: #esto repiete el juego
     repetir = input("\n¿Quieres volver a jugar? S/N: ") #guarda la respuesta del jugador
     repetir = repetir.lower().strip()
 
-    while repetir not in ["s", "n"]:
+    #Si la respuesta es S o N ok, sino, vuelve a preguntar
+    while not (repetir == "s" or repetir == "n"):
         repetir = input("Te dije S o N -_-: ")
         repetir = repetir.lower().strip()
 
