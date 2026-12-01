@@ -3,7 +3,10 @@
 # Alexa Michelle Rodriguez Lara  219428753
 # Programacion 1 |  CUGDL |
 
+import time #esto agrega pausas dramaticas al juego
+
 def mostrar_inicio():
+    """Muestra las instrucciones y pregunta si desea jugar."""
     # Aquí solo es el intro, puro print y dar instrucciones claras
 
     print("===================================")
@@ -48,7 +51,8 @@ def mostrar_inicio():
             print("Te dije s o n, no otras teclas -_-")
 
 def mostrar_mapa(laberinto): # esta funcion muestra el laberinto
-    
+    """Recorre la matriz de nuestro laberinto"""
+
     for fila in laberinto: #este recorre las filas
         for casilla in fila: #este las casillas
             print(casilla, end=" ")  #espacio
@@ -56,7 +60,7 @@ def mostrar_mapa(laberinto): # esta funcion muestra el laberinto
         print()
 
 def mover_jugador(fila, columna, movimiento): #solo para mover al jugador con las teclas wsad
-
+"""Calcula y devuelve la nueva posición del jugador"""
     if movimiento == "w":
         fila = fila - 1 #arriba
 
@@ -72,7 +76,7 @@ def mover_jugador(fila, columna, movimiento): #solo para mover al jugador con la
     return fila, columna
 
 def jugar_nivel(laberinto, puntos, vidas, puntos_minimos):
-    """Controla los movimientos y las reglas de cada nivel."""
+"""Controla los movimientos y las reglas de cada nivel."""
 
     # Aqui llamamos a las funciones pa todos los mundos
 
@@ -149,12 +153,15 @@ def jugar_nivel(laberinto, puntos, vidas, puntos_minimos):
 
 
 def main():
+"""Organiza los 3 niveles y el desarrollo del juego."""
     # Mich del futuro: aqui inicia el juego
 
     comenzar = mostrar_inicio()
 
     if comenzar == True:
         print("\n¡Vamos pues!")
+        time.sleep(1) #agrega una pausa de 1 seg
+
 
         # Primer laberinto
         laberinto = [
